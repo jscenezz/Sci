@@ -1,0 +1,107 @@
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">나는 어떤 과학자? 유형 테스트 — 7문항</h2>
+<div id="app" style="padding:1rem 0;font-family:var(--font-sans);"></div>
+<script>
+var questions=[
+  {text:"주말 오후 갑자기 시간이 생겼다. 가장 먼저 하고 싶은 건?",opts:[
+    {t:"궁금했던 걸 직접 찾아서 조사해본다",s:{E:3,A:1}},
+    {t:"아이디어를 종이에 마구 스케치해본다",s:{C:3,H:1}},
+    {t:"최근에 읽은 논문이나 기사를 정리해본다",s:{A:3,G:1}},
+    {t:"주변 사람이 불편해하는 문제를 해결할 방법을 생각해본다",s:{H:2,G:2}}
+  ]},
+  {text:"친구가 '과학이 왜 필요해?'라고 물으면 나는?",opts:[
+    {t:"세상이 어떻게 돌아가는지 이해하기 위해서",s:{E:3,A:1}},
+    {t:"불가능을 가능하게 만드는 도구니까",s:{C:3,A:1}},
+    {t:"더 많은 사람이 건강하게 오래 살 수 있어서",s:{H:3,G:1}},
+    {t:"지구와 자연을 지키는 데 꼭 필요해서",s:{G:3,E:1}}
+  ]},
+  {text:"팀 프로젝트를 한다면 나는 주로 어떤 역할?",opts:[
+    {t:"자료 조사, 배경 분석 담당",s:{A:3,E:1}},
+    {t:"실험·제작 파트, 직접 손으로 해보는 것",s:{C:3,H:1}},
+    {t:"발표·설명, 복잡한 내용을 쉽게 전달하는 것",s:{H:2,G:2}},
+    {t:"전체 방향 설계, 큰 그림 잡기",s:{E:2,A:2}}
+  ]},
+  {text:"10년 뒤 내가 일하는 장면을 상상하면?",opts:[
+    {t:"장비 앞에서 데이터를 들여다보고 있다",s:{A:3,E:1}},
+    {t:"실험실에서 뭔가를 직접 만들고 있다",s:{C:3,E:1}},
+    {t:"병원·연구소에서 사람들의 건강을 돌보고 있다",s:{H:3,G:1}},
+    {t:"자연 현장에서 조사·보호 활동을 하고 있다",s:{G:3,E:1}}
+  ]},
+  {text:"낯선 개념을 처음 배울 때 나는?",opts:[
+    {t:"왜 그런지 원리부터 이해해야 직성이 풀린다",s:{E:3,A:1}},
+    {t:"일단 해봐야 감이 온다. 직접 실험 or 실습",s:{C:3,H:1}},
+    {t:"수치나 그래프로 정리해서 보고 싶다",s:{A:3,G:1}},
+    {t:"이게 실제 세상에 어떻게 쓰이는지 먼저 본다",s:{H:2,G:2}}
+  ]},
+  {text:"과학 다큐를 본다면 어떤 주제가 가장 당길 것 같아?",opts:[
+    {t:"우주의 기원, 양자역학, 시간의 비밀",s:{E:3,A:1}},
+    {t:"로봇·AI·미래 기술이 바꿀 세상",s:{C:3,A:1}},
+    {t:"암 치료의 최전선, 바이러스와 인류의 싸움",s:{H:3,G:1}},
+    {t:"기후변화, 멸종위기 동물, 생태계 복원",s:{G:3,H:1}}
+  ]},
+  {text:"내가 만든 성과물을 평가받을 때 가장 뿌듯한 말은?",opts:[
+    {t:"\"이게 어떻게 가능한지 정말 신기해\"",s:{E:3,C:1}},
+    {t:"\"이걸 직접 구현한 게 대단해\"",s:{C:3,A:1}},
+    {t:"\"덕분에 많은 사람한테 실제로 도움이 됐어\"",s:{H:3,G:1}},
+    {t:"\"데이터 분석이 정말 정확하고 탄탄해\"",s:{A:3,E:1}}
+  ]}
+];
+
+var types={
+  E:{icon:"&#x1F52D;",name:"탐험하는 과학자",desc:"아직 아무도 답을 모르는 질문에 끌리는 타입. 궁금증이 엔진이고, 미지의 영역이 놀이터예요.",careers:["이론물리학자","천문학자","고생물학자","해양탐사 연구원","우주과학자"],traits:[{l:"호기심",v:95},{l:"분석력",v:70},{l:"실험 의지",v:60},{l:"협업",v:50}]},
+  A:{icon:"&#x1F4CA;",name:"데이터로 보는 과학자",desc:"숫자와 패턴 속에서 진실을 찾는 타입. 꼼꼼하고 체계적으로 복잡한 문제를 풀어요.",careers:["생물정보학자","데이터 사이언티스트","기상과학자","약학연구원","통계학자"],traits:[{l:"분석력",v:95},{l:"꼼꼼함",v:85},{l:"호기심",v:65},{l:"창의력",v:50}]},
+  C:{icon:"&#x2699;&#xFE0F;",name:"만드는 과학자",desc:"아이디어를 손으로 현실로 꺼내는 타입. 실험실과 현장이 캔버스예요.",careers:["로봇공학자","바이오메디컬 엔지니어","나노소재 연구원","AI 연구원","화학공학자"],traits:[{l:"창의력",v:92},{l:"실행력",v:90},{l:"분석력",v:60},{l:"호기심",v:70}]},
+  H:{icon:"&#x1F9EC;",name:"사람을 위한 과학자",desc:"과학의 결과가 사람에게 닿는 순간에 의미를 느끼는 타입. 공감 능력과 과학이 결합된 강점이에요.",careers:["의생명과학자","임상연구원","약학연구원","보건의료 데이터 분석가","유전자 상담사"],traits:[{l:"공감 능력",v:90},{l:"실행력",v:75},{l:"분석력",v:70},{l:"창의력",v:60}]},
+  G:{icon:"&#x1F331;",name:"지구를 지키는 과학자",desc:"지금 당장의 성과보다 오래 남는 영향을 생각하는 타입. 생태계와 환경에 대한 책임감이 동력이에요.",careers:["환경과학자","생태학자","기후 모델러","해양생물학자","자원공학자"],traits:[{l:"책임감",v:95},{l:"분석력",v:75},{l:"호기심",v:80},{l:"협업",v:70}]}
+};
+
+var cur=0,sc={E:0,A:0,C:0,H:0,G:0};
+
+function pick(i){
+  var s=questions[cur].opts[i].s;
+  Object.keys(s).forEach(function(k){sc[k]+=s[k];});
+  cur++;
+  draw();
+}
+
+function restart(){cur=0;sc={E:0,A:0,C:0,H:0,G:0};draw();}
+
+function draw(){
+  var app=document.getElementById('app');
+  if(cur<questions.length){
+    var q=questions[cur];
+    var pct=Math.round(cur/questions.length*100);
+    var html='<div style="height:4px;background:var(--color-border-tertiary);border-radius:99px;margin-bottom:1.5rem;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--color-text-primary);border-radius:99px;transition:width 0.3s"></div></div>';
+    html+='<div style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:0.4rem;letter-spacing:0.05em">'+( cur+1)+' / '+questions.length+'</div>';
+    html+='<div style="font-size:17px;font-weight:500;color:var(--color-text-primary);line-height:1.45;margin-bottom:1.5rem">'+q.text+'</div>';
+    html+='<div style="display:flex;flex-direction:column;gap:10px">';
+    q.opts.forEach(function(o,i){
+      html+='<button onclick="pick('+i+')" style="background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:13px 16px;text-align:left;font-size:14px;color:var(--color-text-primary);cursor:pointer;line-height:1.5">'+o.t+'</button>';
+    });
+    html+='</div>';
+    app.innerHTML=html;
+  } else {
+    var top=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a];})[0];
+    var t=types[top];
+    var html='<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem">';
+    html+='<div style="font-size:28px;margin-bottom:0.5rem">'+t.icon+'</div>';
+    html+='<div style="font-size:19px;font-weight:500;color:var(--color-text-primary);margin-bottom:0.4rem">'+t.name+'</div>';
+    html+='<div style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:1.25rem">'+t.desc+'</div>';
+    html+='<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.25rem">';
+    t.careers.forEach(function(c){html+='<span style="font-size:12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:4px 10px;color:var(--color-text-secondary)">'+c+'</span>';});
+    html+='</div>';
+    t.traits.forEach(function(tr){
+      html+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">';
+      html+='<span style="font-size:12px;color:var(--color-text-secondary);min-width:62px">'+tr.l+'</span>';
+      html+='<div style="flex:1;height:4px;background:var(--color-border-tertiary);border-radius:99px"><div style="height:100%;width:'+tr.v+'%;background:var(--color-text-primary);border-radius:99px"></div></div>';
+      html+='<span style="font-size:12px;color:var(--color-text-tertiary);min-width:28px;text-align:right">'+tr.v+'</span>';
+      html+='</div>';
+    });
+    html+='<button onclick="restart()" style="margin-top:1rem;font-size:13px;color:var(--color-text-secondary);background:none;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:7px 16px;cursor:pointer">다시 하기</button>';
+    html+='</div>';
+    app.innerHTML=html;
+  }
+}
+
+draw();
+</script>
